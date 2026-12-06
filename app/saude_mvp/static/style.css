@@ -21,6 +21,18 @@ body {
     border-top: 5px solid #1e88e5;
 }
 
+.container.container-wide {
+    width: 95%;
+    max-width: 1400px;
+    margin: 40px auto;
+}
+
+.container-wide {
+    width: 95%;
+    max-width: 1400px;
+    margin: 40px auto;
+}
+
 h1, h2 {
     text-align: center;
     color: #1e88e5;
@@ -169,6 +181,13 @@ img {
         padding: 18px;
     }
 
+    .container.container-wide {
+    width: calc(100% - 24px);
+    max-width: none;
+    margin: 20px auto;
+    padding: 18px;
+    }
+
     h1, h2 {
         font-size: 22px;
     }
@@ -201,4 +220,37 @@ img {
 .container p a:hover {
     background: transparent;
     text-decoration: underline;
+}
+
+.filtros-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filtro-campo label {
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+.filtro-campo select,
+.filtro-campo input {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    min-height: 48px;
+}
+
+@media (max-width: 600px) {
+    .filtros-grid {
+        grid-template-columns: 1fr !important;
+    }
 }

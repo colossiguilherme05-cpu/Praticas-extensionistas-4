@@ -20,42 +20,61 @@
 
     <form method="GET">
 
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+        <div class="filtros-grid">
 
-            <select name="paciente" style="width:180px;">
-                <option value="">Paciente</option>
-                {% for p in pacientes %}
-                    <option value="{{ p.id }}">{{ p.nome_pac }}</option>
-                {% endfor %}
-            </select>
+            <div class="filtro-campo">
+                <label for="paciente">Paciente</label>
+                <select name="paciente" id="paciente">
+                    <option value="">Todos os pacientes</option>
+                    {% for p in pacientes %}
+                        <option value="{{ p.id }}">{{ p.nome_pac }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
-            <select name="profissional" style="width:180px;">
-                <option value="">Profissional</option>
-                {% for prof in profissionais %}
-                    <option value="{{ prof.id }}">{{ prof.nome_prof }}</option>
-                {% endfor %}
-            </select>
+            <div class="filtro-campo">
+                <label for="profissional">Profissional</label>
+                <select name="profissional" id="profissional">
+                    <option value="">Todos os profissionais</option>
+                    {% for prof in profissionais %}
+                        <option value="{{ prof.id }}">{{ prof.nome_prof }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
-            <select name="unidade" style="width:180px;">
-                <option value="">Unidade</option>
-                {% for u in unidades %}
-                    <option value="{{ u.id }}">{{ u.nome_uni }}</option>
-                {% endfor %}
-            </select>
+            <div class="filtro-campo">
+                <label for="unidade">Unidade</label>
+                <select name="unidade" id="unidade">
+                    <option value="">Todas as unidades</option>
+                    {% for u in unidades %}
+                        <option value="{{ u.id }}">{{ u.nome_uni }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
-            <select name="status" style="width:150px;">
-                <option value="TODOS">Status</option>
-                <option value="AGENDADA">Agendada</option>
-                <option value="REALIZADA">Realizada</option>
-                <option value="CANCELADA">Cancelada</option>
-            </select>
+            <div class="filtro-campo">
+                <label for="status">Status</label>
+                <select name="status" id="status">
+                    <option value="TODOS">Todos</option>
+                    <option value="AGENDADA">Agendada</option>
+                    <option value="REALIZADA">Realizada</option>
+                    <option value="CANCELADA">Cancelada</option>
+                </select>
+            </div>
 
-            <input type="date" name="data" style="width:150px;">
-            <input type="time" name="hora" style="width:130px;">
+            <div class="filtro-campo">
+                <label for="data">Data</label>
+                <input type="date" name="data" id="data">
+            </div>
 
-            <button type="submit">Filtrar</button>
+            <div class="filtro-campo">
+                <label for="hora">Hora</label>
+                <input type="time" name="hora" id="hora">
+            </div>
 
         </div>
+
+        <button type="submit">Filtrar</button>
 
     </form>
 
