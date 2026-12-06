@@ -21,7 +21,7 @@ body {
     border-top: 5px solid #1e88e5;
 }
 
-.container-form {
+body:has(form) .container {
     width: calc(100% - 30px);
     max-width: 420px;
     margin: 40px auto;
@@ -188,6 +188,13 @@ img {
         padding: 18px;
     }
 
+    body:has(form) .container {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 18px;
+    }
+
     .container.container-wide {
     width: calc(100% - 24px);
     max-width: none;
@@ -267,11 +274,4 @@ img {
     .filtros-grid {
         grid-template-columns: 1fr !important;
     }
-}
-
-.container-form {
-    width: calc(100% - 30px);
-    max-width: 420px;
-    margin: 40px auto;
-    padding: 25px;
 }
