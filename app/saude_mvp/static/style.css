@@ -21,6 +21,13 @@ body {
     border-top: 5px solid #1e88e5;
 }
 
+.container-form {
+    width: calc(100% - 30px);
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
 .container.container-wide {
     width: 95%;
     max-width: 1400px;
@@ -188,6 +195,13 @@ img {
     padding: 18px;
     }
 
+    .container-form {
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 18px;
+    }
+
     h1, h2 {
         font-size: 22px;
     }
@@ -253,4 +267,11 @@ img {
     .filtros-grid {
         grid-template-columns: 1fr !important;
     }
+}
+
+.container-form {
+    width: calc(100% - 30px);
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 25px;
 }
