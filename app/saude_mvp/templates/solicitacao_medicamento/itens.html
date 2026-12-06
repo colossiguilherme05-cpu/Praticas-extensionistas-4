@@ -1,9 +1,18 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Itens da Solicitação</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
@@ -17,38 +26,41 @@
 
 <div class="container">
 
-<h2>Medicamentos da Solicitação</h2>
+    <h2>Medicamentos da Solicitação</h2>
 
-<h4>Paciente: {{ solicitacao.id_pac.nome_pac }}</h4>
+    <h4>Paciente: {{ solicitacao.id_pac.nome_pac }}</h4>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Adicionar Medicamento</button>
-</form>
+    <form method="post">
+        {% csrf_token %}
 
-<hr>
+        {{ form.as_p }}
 
-<table border="1">
+        <button type="submit">Adicionar Medicamento</button>
+    </form>
 
-<tr>
-    <th>Medicamento</th>
-    <th>Quantidade</th>
-</tr>
+    <hr>
 
-{% for i in itens %}
+    <div style="width:100%; overflow-x:auto;">
+        <table>
+            <tr>
+                <th>Medicamento</th>
+                <th>Quantidade</th>
+            </tr>
 
-<tr>
-    <td>{{ i.id_med.nome_med }}</td>
-    <td>{{ i.quant_itemsolic }}</td>
-</tr>
+            {% for i in itens %}
+            <tr>
+                <td>{{ i.id_med.nome_med }}</td>
+                <td>{{ i.quant_itemsolic }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">Nenhum medicamento adicionado.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
 
-{% endfor %}
-
-</table>
-
-<br>
-<a href="{% url 'listar_solicitacoes_med' %}">Voltar</a>
+    <a href="{% url 'listar_solicitacoes_med' %}">Voltar</a>
 
 </div>
 

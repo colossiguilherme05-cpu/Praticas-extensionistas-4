@@ -1,27 +1,36 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Excluir Solicitação</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
 <div class="container">
 
-<h2>Excluir Solicitação</h2>
+    <h2>Excluir Solicitação</h2>
 
-<p>Tem certeza que deseja excluir a solicitação do paciente:</p>
+    <p>Tem certeza que deseja excluir a solicitação do paciente:</p>
 
-<strong>{{ solicitacao.id_pac.nome_pac }}</strong>
+    <p><strong>{{ solicitacao.id_pac.nome_pac }}</strong></p>
 
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Sim, excluir</button>
-</form>
+    <form method="post">
+        {% csrf_token %}
 
-<br>
-<a href="{% url 'listar_solicitacoes_med' %}">Cancelar</a>
+        <button type="submit">Sim, excluir</button>
+    </form>
+
+    <a href="{% url 'listar_solicitacoes_med' %}">Cancelar</a>
 
 </div>
 

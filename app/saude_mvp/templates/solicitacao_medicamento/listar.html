@@ -1,47 +1,59 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Solicitações de Medicamentos</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
-<div class="container">
+<div class="container" style="width:90%;">
 
-<h2>Solicitações de Medicamentos</h2>
+    <h2>Solicitações de Medicamentos</h2>
 
-<a href="{% url 'criar_solicitacao_med' %}">➕ Nova Solicitação</a>
+    <a href="{% url 'criar_solicitacao_med' %}">➕ Nova Solicitação</a>
 
-<table border="1">
+    <div style="width:100%; overflow-x:auto;">
 
-<tr>
-    <th>Paciente</th>
-    <th>Data</th>
-    <th>Status</th>
-    <th>Ações</th>
-</tr>
+        <table>
+            <tr>
+                <th>Paciente</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
 
-{% for s in solicitacoes %}
+            {% for s in solicitacoes %}
+            <tr>
+                <td>{{ s.id_pac.nome_pac }}</td>
+                <td>{{ s.data_solic }}</td>
+                <td>{{ s.status_solic }}</td>
 
-<tr>
-    <td>{{ s.id_pac.nome_pac }}</td>
-    <td>{{ s.data_solic }}</td>
-    <td>{{ s.status_solic }}</td>
+                <td>
+                    <a href="{% url 'adicionar_itens' s.id %}">Medicamentos</a>
+                    <a href="{% url 'editar_solicitacao_med' s.id %}">Editar</a>
+                    <a href="{% url 'excluir_solicitacao_med' s.id %}">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">Nenhuma solicitação cadastrada.</td>
+            </tr>
+            {% endfor %}
+        </table>
 
-    <td>
-        <a href="{% url 'adicionar_itens' s.id %}">Medicamentos</a> |
-        <a href="{% url 'editar_solicitacao_med' s.id %}">Editar</a> |
-        <a href="{% url 'excluir_solicitacao_med' s.id %}">Excluir</a>
-    </td>
-</tr>
+    </div>
 
-{% endfor %}
-
-</table>
-
-<br>
-<a href="{% url 'dashboard' %}">Voltar</a>
+    <a href="{% url 'dashboard' %}">Voltar</a>
 
 </div>
 

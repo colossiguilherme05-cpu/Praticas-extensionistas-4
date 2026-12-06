@@ -1,9 +1,18 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Editar Solicitação</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
@@ -17,26 +26,25 @@
 
 <div class="container">
 
-<h2>Editar Status da Solicitação</h2>
+    <h2>Editar Status da Solicitação</h2>
 
-<p>Paciente: {{ solicitacao.id_pac.nome_pac }}</p>
-<p>Data: {{ solicitacao.data_solic }}</p>
+    <p>Paciente: {{ solicitacao.id_pac.nome_pac }}</p>
+    <p>Data: {{ solicitacao.data_solic }}</p>
 
-<form method="post">
-    {% csrf_token %}
+    <form method="post">
+        {% csrf_token %}
 
-    <label>Status:</label>
-    <select name="status_solic">
-        <option value="PENDENTE">Pendente</option>
-        <option value="APROVADA">Aprovada</option>
-        <option value="CANCELADA">Cancelada</option>
-    </select>
+        <label>Status:</label>
+        <select name="status_solic">
+            <option value="PENDENTE">Pendente</option>
+            <option value="APROVADA">Aprovada</option>
+            <option value="CANCELADA">Cancelada</option>
+        </select>
 
-    <button type="submit">Salvar</button>
-</form>
+        <button type="submit">Salvar</button>
+    </form>
 
-<br>
-<a href="{% url 'listar_solicitacoes_med' %}">Voltar</a>
+    <a href="{% url 'listar_solicitacoes_med' %}">Voltar</a>
 
 </div>
 

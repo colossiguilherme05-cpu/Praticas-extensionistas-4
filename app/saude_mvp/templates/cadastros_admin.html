@@ -1,31 +1,40 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
-    <title>Cadastros</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastros - Sistema de Saúde</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h2>Menu de Cadastros</h2>
+        <h2>Menu de Cadastros</h2>
 
-    <p>Escolha o tipo de cadastro:</p>
+        <p>Escolha o tipo de cadastro:</p>
 
-    <hr>
+        <hr>
 
-    <a href="/pacientes/">👤 Pacientes</a><br><br>
-    <a href="/profissionais/">🧑‍⚕️ Profissionais de Saúde</a><br><br>
-    <a href="/unidades/">🏥 Unidades de Saúde</a><br><br>
-    <a href="/especialidades/">🧬 Especialidades Médicas</a><br><br>
-    <a href="/medicamentos/">💊 Medicamentos</a><br><br>
+        <a href="/pacientes/">👤 Pacientes</a>
+        <a href="/profissionais/">🧑‍⚕️ Profissionais de Saúde</a>
+        <a href="/unidades/">🏥 Unidades de Saúde</a>
+        <a href="/especialidades/">🧬 Especialidades Médicas</a>
+        <a href="/medicamentos/">💊 Medicamentos</a>
 
-    <hr>
+        <hr>
 
-    <a href="/dashboard/">← Voltar ao Dashboard</a>
+        <a href="/dashboard/">← Voltar ao Dashboard</a>
 
-</div>
+    </div>
 
 </body>
 </html>

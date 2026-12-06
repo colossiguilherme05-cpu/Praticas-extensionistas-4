@@ -50,4 +50,5 @@ urlpatterns = [
     path('solicitacoes/editar/<int:id>/', views.editar_solicitacao_med, name='editar_solicitacao_med'),
     path('solicitacoes/excluir/<int:id>/', views.excluir_solicitacao_med, name='excluir_solicitacao_med'),
 
+    path('service-worker.js', views.service_worker, name='service_worker'),
 ]

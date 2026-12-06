@@ -1,26 +1,34 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Nova Solicitação</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
 <div class="container">
 
-<h2>Criar Solicitação de Medicamento</h2>
+    <h2>Criar Solicitação de Medicamento</h2>
 
-<form method="post">
-    {% csrf_token %}
+    <form method="post">
+        {% csrf_token %}
 
-    {{ form.as_p }}
+        {{ form.as_p }}
 
-    <button type="submit">Salvar</button>
-</form>
+        <button type="submit">Salvar</button>
+    </form>
 
-<br>
-<a href="{% url 'listar_solicitacoes_med' %}">Voltar</a>
+    <a href="{% url 'listar_solicitacoes_med' %}">Voltar</a>
 
 </div>
 

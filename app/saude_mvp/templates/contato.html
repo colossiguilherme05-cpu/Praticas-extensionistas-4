@@ -1,48 +1,59 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Contato</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contato - Sistema de Saúde</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+        href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h2>Contato com os Desenvolvedores</h2>
+        <h2>Contato com os Desenvolvedores</h2>
 
-    <p>
-        Caso tenha dúvidas, sugestões ou encontre algum problema no sistema,
-        envie uma mensagem para nossa equipe.
-    </p>
+        <p>
+            Caso tenha dúvidas, sugestões ou encontre algum problema no sistema,
+            envie uma mensagem para nossa equipe.
+        </p>
 
-    {% if messages %}
-        {% for message in messages %}
-            <p style="color: green;"><strong>{{ message }}</strong></p>
-        {% endfor %}
-    {% endif %}
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color: green;">
+                    <strong>{{ message }}</strong>
+                </p>
+            {% endfor %}
+        {% endif %}
 
-    <form method="post">
-        {% csrf_token %}
+        <form method="post">
+            {% csrf_token %}
 
-        <label>Nome</label>
-        <input type="text" name="nome" required>
+            <label>Nome</label>
+            <input type="text" name="nome" required>
 
-        <label>E-mail</label>
-        <input type="email" name="email" required>
+            <label>E-mail</label>
+            <input type="email" name="email" required>
 
-        <label>Mensagem</label>
-        <textarea name="mensagem" rows="6" required></textarea>
+            <label>Mensagem</label>
+            <textarea name="mensagem" rows="6" required></textarea>
 
-        <br><br>
+            <button type="submit">Enviar Mensagem</button>
 
-        <button type="submit">Enviar Mensagem</button>
-        <a href="{% url 'dashboard' %}" class="btn-voltar">Voltar</a>
+            <a href="{% url 'dashboard' %}" class="btn-voltar">
+                Voltar
+            </a>
 
-    </form>
+        </form>
 
-</div>
+    </div>
 
 </body>
 </html>

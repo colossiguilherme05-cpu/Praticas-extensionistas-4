@@ -1,10 +1,16 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Consulta</title>
 
-    {% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
@@ -17,18 +23,18 @@
 {% endif %}
 
 <div class="container">
+
     <h2>Cadastro de Consulta</h2>
 
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Salvar</button>
-        
     </form>
 
-<br>
+    <br>
 
-<a href="{% url 'dashboard' %}" class="btn-voltar">← Voltar</a>
+    <a href="{% url 'dashboard' %}" class="btn-voltar">← Voltar</a>
 
 </div>
 

@@ -9,6 +9,8 @@ from django.utils import timezone
 from django.contrib import messages
 from .models import Consulta, Contato, Especialidade, ItemSolicitacao, Medicamento, Paciente, ProfissionalSaude, SolicitacaoMedicamento, UnidadeSaude
 from .forms import ConsultaForm, CadastroUserForm, EditarConsultaForm, EspecialidadeForm, ItemSolicitacaoForm, MedicamentoForm, PacienteForm, ProfissionalForm, SolicitacaoForm, UnidadeForm
+from django.http import FileResponse
+from pathlib import Path
 
 def home_redirect(request):
     return redirect('login')
@@ -553,3 +555,15 @@ def excluir_solicitacao_med(request, id):
     return render(request, 'solicitacao_medicamento/excluir.html', {
         'solicitacao': sol
     })
+
+def service_worker(request):
+    arquivo = Path(__file__).resolve().parent.parent / 'static' / 'pwa' / 'service-worker.js'
+
+    resposta = FileResponse(
+        open(arquivo, 'rb'),
+        content_type='application/javascript'
+    )
+
+    resposta['Service-Worker-Allowed'] = '/'
+
+    return resposta

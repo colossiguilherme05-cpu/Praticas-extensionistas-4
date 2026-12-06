@@ -1,51 +1,55 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
-    <title>Especialidades</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Especialidades Médicas</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
 <div class="container" style="width:90%;">
 
-<h2>Especialidades Médicas</h2>
+    <h2>Especialidades Médicas</h2>
 
-<a href="{% url 'criar_especialidade' %}">➕ Nova Especialidade</a>
+    <a href="{% url 'criar_especialidade' %}">➕ Nova Especialidade</a>
 
-<br><br>
+    <div style="width:100%; overflow-x:auto;">
 
-<table>
+        <table>
+            <tr>
+                <th>Especialidade</th>
+                <th>Ações</th>
+            </tr>
 
-<tr>
-    <th>Especialidade</th>
-    <th>Ações</th>
-</tr>
+            {% for especialidade in especialidades %}
+            <tr>
+                <td>{{ especialidade.nome_esp }}</td>
 
-{% for especialidade in especialidades %}
+                <td>
+                    <a href="{% url 'editar_especialidade' especialidade.id %}">✏️ Editar</a>
+                    <a href="{% url 'excluir_especialidade' especialidade.id %}">🗑️ Excluir</a>
+                </td>
+            </tr>
 
-<tr>
-    <td>{{ especialidade.nome_esp }}</td>
+            {% empty %}
+            <tr>
+                <td colspan="2">Nenhuma especialidade cadastrada.</td>
+            </tr>
+            {% endfor %}
+        </table>
 
-    <td>
-        <a href="{% url 'editar_especialidade' especialidade.id %}">✏️ Editar</a> |
-        <a href="{% url 'excluir_especialidade' especialidade.id %}">🗑️ Excluir</a>
-    </td>
-</tr>
+    </div>
 
-{% empty %}
-
-<tr>
-    <td colspan="2">Nenhuma especialidade cadastrada.</td>
-</tr>
-
-{% endfor %}
-
-</table>
-
-<br>
-
-<a href="{% url 'cadastros' %}">← Voltar</a>
+    <a href="{% url 'cadastros' %}">← Voltar</a>
 
 </div>
 

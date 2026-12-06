@@ -1,96 +1,118 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relatório de Consultas</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
-<form method="GET">
+<div class="container" style= "width:90%;">
 
-<div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <h2>Relatório de Consultas</h2>
 
-    <select name="paciente" style="width:180px;">
-        <option value="">Paciente</option>
-        {% for p in pacientes %}
-            <option value="{{ p.id }}">{{ p.nome_pac }}</option>
-        {% endfor %}
-    </select>
+    <form method="GET">
 
-    <select name="profissional" style="width:180px;">
-        <option value="">Profissional</option>
-        {% for prof in profissionais %}
-            <option value="{{ prof.id }}">{{ prof.nome_prof }}</option>
-        {% endfor %}
-    </select>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
 
-    <select name="unidade" style="width:180px;">
-        <option value="">Unidade</option>
-        {% for u in unidades %}
-            <option value="{{ u.id }}">{{ u.nome_uni }}</option>
-        {% endfor %}
-    </select>
+            <select name="paciente" style="width:180px;">
+                <option value="">Paciente</option>
+                {% for p in pacientes %}
+                    <option value="{{ p.id }}">{{ p.nome_pac }}</option>
+                {% endfor %}
+            </select>
 
-    <select name="status" style="width:150px;">
-        <option value="TODOS">Status</option>
-        <option value="AGENDADA">Agendada</option>
-        <option value="REALIZADA">Realizada</option>
-        <option value="CANCELADA">Cancelada</option>
-    </select>
+            <select name="profissional" style="width:180px;">
+                <option value="">Profissional</option>
+                {% for prof in profissionais %}
+                    <option value="{{ prof.id }}">{{ prof.nome_prof }}</option>
+                {% endfor %}
+            </select>
 
-    <input type="date" name="data" style="width:150px;">
-    <input type="time" name="hora" style="width:130px;">
+            <select name="unidade" style="width:180px;">
+                <option value="">Unidade</option>
+                {% for u in unidades %}
+                    <option value="{{ u.id }}">{{ u.nome_uni }}</option>
+                {% endfor %}
+            </select>
 
-    <button type="submit">Filtrar</button>
+            <select name="status" style="width:150px;">
+                <option value="TODOS">Status</option>
+                <option value="AGENDADA">Agendada</option>
+                <option value="REALIZADA">Realizada</option>
+                <option value="CANCELADA">Cancelada</option>
+            </select>
 
-</div>
+            <input type="date" name="data" style="width:150px;">
+            <input type="time" name="hora" style="width:130px;">
 
-</form>
+            <button type="submit">Filtrar</button>
 
-<div class="container" style="width:90%;">
+        </div>
 
-<h2>Relatório de Consultas</h2>
+    </form>
 
-<p><strong>Total de consultas:</strong> {{ total }}</p>
+    <p><strong>Total de consultas:</strong> {{ total }}</p>
+    <p><strong>Agendadas:</strong> {{ agendadas }}</p>
+    <p><strong>Realizadas:</strong> {{ realizadas }}</p>
+    <p><strong>Canceladas:</strong> {{ canceladas }}</p>
 
-<p><strong>Agendadas:</strong> {{ agendadas }}</p>
+    <hr>
 
-<p><strong>Realizadas:</strong> {{ realizadas }}</p>
+    <div style="width:100%; overflow-x:auto;">
 
-<p><strong>Canceladas:</strong> {{ canceladas }}</p>
+        <table>
 
-<hr>
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Profissional</th>
+                    <th>Unidade</th>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
 
-<table>
+            <tbody>
 
-    <tr>
-        <th>Paciente</th>
-        <th>Profissional</th>
-        <th>Unidade</th>
-        <th>Data</th>
-        <th>Hora</th>
-        <th>Status</th>
-    </tr>
+                {% for consulta in consultas %}
 
-    {% for consulta in consultas %}
+                <tr>
+                    <td>{{ consulta.id_pac.nome_pac }}</td>
+                    <td>{{ consulta.id_prof.nome_prof }}</td>
+                    <td>{{ consulta.id_uni.nome_uni }}</td>
+                    <td>{{ consulta.data_con|date:"d/m/Y" }}</td>
+                    <td>{{ consulta.hora_con }}</td>
+                    <td>{{ consulta.status_con }}</td>
+                </tr>
 
-    <tr>
-        <td>{{ consulta.id_pac.nome_pac }}</td>
-        <td>{{ consulta.id_prof.nome_prof }}</td>
-        <td>{{ consulta.id_uni.nome_uni }}</td>
-        <td>{{ consulta.data_con|date:"d/m/Y" }}</td>
-        <td>{{ consulta.hora_con }}</td>
-        <td>{{ consulta.status_con }}</td>
-    </tr>
+                {% empty %}
 
-    {% endfor %}
+                <tr>
+                    <td colspan="6" style="text-align:center;">
+                        Nenhuma consulta encontrada.
+                    </td>
+                </tr>
 
-</table>
+                {% endfor %}
 
-<br>
+            </tbody>
 
-<a href="{% url 'dashboard' %}">Voltar ao Dashboard</a>
+        </table>
+
+    </div>
+
+    <br>
+
+    <a href="{% url 'dashboard' %}" class="btn-voltar">← Voltar ao Dashboard</a>
 
 </div>
 

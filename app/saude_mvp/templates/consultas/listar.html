@@ -1,14 +1,20 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consultas Agendadas</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
-<div class="container" style="width: 90%; max-width: 1100px;">
+<div class="container" style="width:90%;">
 
     <h2>Consultas Agendadas</h2>
 
@@ -17,61 +23,60 @@
         <a href="{% url 'dashboard' %}" style="margin-left:10px;">🏠 Dashboard</a>
     </div>
 
-    <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+    <div style="width:100%; overflow-x:auto;">
 
-        <thead style="background-color:#1e88e5; color:white;">
-            <tr>
-                <th>Paciente</th>
-                <th>Profissional</th>
-                <th>Unidade</th>
-                <th>Data</th>
-                <th>Hora</th>
-                <th>Status</th>
-                <th style="width:180px;">Ações</th>
-            </tr>
-        </thead>
+        <table>
 
-        <tbody>
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Profissional</th>
+                    <th>Unidade</th>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
 
-        {% for consulta in consultas %}
+            <tbody>
 
-            <tr>
-                <td>{{ consulta.id_pac }}</td>
-                <td>{{ consulta.id_prof }}</td>
-                <td>{{ consulta.id_uni }}</td>
-                <td>{{ consulta.data_con|date:"d/m/Y" }}</td>
-                <td>{{ consulta.hora_con }}</td>
-                <td>{{ consulta.status_con }}</td>
+            {% for consulta in consultas %}
 
-                <td>
+                <tr>
+                    <td>{{ consulta.id_pac }}</td>
+                    <td>{{ consulta.id_prof }}</td>
+                    <td>{{ consulta.id_uni }}</td>
+                    <td>{{ consulta.data_con|date:"d/m/Y" }}</td>
+                    <td>{{ consulta.hora_con }}</td>
+                    <td>{{ consulta.status_con }}</td>
 
-                    <a href="{% url 'editar_consulta' consulta.id %}">
-                        ✏️ Editar
-                    </a>
+                    <td>
+                        <a href="{% url 'editar_consulta' consulta.id %}">
+                            ✏️ Editar
+                        </a>
+                        |
+                        <a href="{% url 'deletar_consulta' consulta.id %}">
+                            🗑️ Excluir
+                        </a>
+                    </td>
+                </tr>
 
-                    |
+            {% empty %}
 
-                    <a href="{% url 'deletar_consulta' consulta.id %}">
-                        🗑️ Excluir
-                    </a>
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        Nenhuma consulta cadastrada.
+                    </td>
+                </tr>
 
-                </td>
+            {% endfor %}
 
-            </tr>
+            </tbody>
 
-        {% empty %}
+        </table>
 
-            <tr>
-                <td colspan="7" style="text-align:center;">
-                    Nenhuma consulta cadastrada.
-                </td>
-            </tr>
-
-        {% endfor %}
-
-        </tbody>
-
-    </table>
+    </div>
 
 </div>
 

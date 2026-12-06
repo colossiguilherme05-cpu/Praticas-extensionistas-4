@@ -1,53 +1,55 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Unidades de Saúde</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
 <div class="container" style="width:90%;">
 
-<h2>Unidades de Saúde</h2>
+    <h2>Unidades de Saúde</h2>
 
-<a href="{% url 'criar_unidade' %}">➕ Nova Unidade</a>
+    <a href="{% url 'criar_unidade' %}">➕ Nova Unidade</a>
 
-<br><br>
+    <div style="width:100%; overflow-x:auto;">
 
-<table>
+        <table>
+            <tr>
+                <th>Nome</th>
+                <th>Endereço</th>
+                <th>Ações</th>
+            </tr>
 
-<tr>
-    <th>Nome</th>
-    <th>Endereço</th>
-    <th>Ações</th>
-</tr>
+            {% for unidade in unidades %}
+            <tr>
+                <td>{{ unidade.nome_uni }}</td>
+                <td>{{ unidade.endereco_uni }}</td>
+                <td>
+                    <a href="{% url 'editar_unidade' unidade.id %}">✏️ Editar</a>
+                    <a href="{% url 'excluir_unidade' unidade.id %}">🗑️ Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Nenhuma unidade cadastrada.</td>
+            </tr>
+            {% endfor %}
+        </table>
 
-{% for unidade in unidades %}
+    </div>
 
-<tr>
-    <td>{{ unidade.nome_uni }}</td>
-    <td>{{ unidade.endereco_uni }}</td>
-
-    <td>
-        <a href="{% url 'editar_unidade' unidade.id %}">✏️ Editar</a> |
-        <a href="{% url 'excluir_unidade' unidade.id %}">🗑️ Excluir</a>
-    </td>
-</tr>
-
-{% empty %}
-
-<tr>
-    <td colspan="3">Nenhuma unidade cadastrada.</td>
-</tr>
-
-{% endfor %}
-
-</table>
-
-<br>
-
-<a href="{% url 'cadastros' %}">← Voltar</a>
+    <a href="{% url 'cadastros' %}">← Voltar</a>
 
 </div>
 

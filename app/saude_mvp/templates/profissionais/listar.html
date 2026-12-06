@@ -1,55 +1,59 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
-    <title>Profissionais</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profissionais de Saúde</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
 <div class="container" style="width:90%;">
 
-<h2>Profissionais de Saúde</h2>
+    <h2>Profissionais de Saúde</h2>
 
-<a href="{% url 'criar_profissional' %}">➕ Novo Profissional</a>
+    <a href="{% url 'criar_profissional' %}">➕ Novo Profissional</a>
 
-<br><br>
+    <div style="width:100%; overflow-x:auto;">
 
-<table>
+        <table>
+            <tr>
+                <th>Nome</th>
+                <th>CRM</th>
+                <th>Especialidade</th>
+                <th>Ações</th>
+            </tr>
 
-<tr>
-    <th>Nome</th>
-    <th>CRM</th>
-    <th>Especialidade</th>
-    <th>Ações</th>
-</tr>
+            {% for profissional in profissionais %}
+            <tr>
+                <td>{{ profissional.nome_prof }}</td>
+                <td>{{ profissional.crm_prof }}</td>
+                <td>{{ profissional.id_esp }}</td>
 
-{% for profissional in profissionais %}
+                <td>
+                    <a href="{% url 'editar_profissional' profissional.id %}">✏️ Editar</a>
+                    <a href="{% url 'excluir_profissional' profissional.id %}">🗑️ Excluir</a>
+                </td>
+            </tr>
 
-<tr>
-    <td>{{ profissional.nome_prof }}</td>
-    <td>{{ profissional.crm_prof }}</td>
-    <td>{{ profissional.id_esp }}</td>
+            {% empty %}
+            <tr>
+                <td colspan="4">Nenhum profissional cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </table>
 
-    <td>
-        <a href="{% url 'editar_profissional' profissional.id %}">✏️ Editar</a> |
-        <a href="{% url 'excluir_profissional' profissional.id %}">🗑️ Excluir</a>
-    </td>
-</tr>
+    </div>
 
-{% empty %}
-
-<tr>
-    <td colspan="4">Nenhum profissional cadastrado.</td>
-</tr>
-
-{% endfor %}
-
-</table>
-
-<br>
-
-<a href="{% url 'cadastros' %}">← Voltar</a>
+    <a href="{% url 'cadastros' %}">← Voltar</a>
 
 </div>
 

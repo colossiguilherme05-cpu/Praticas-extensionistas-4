@@ -1,3 +1,9 @@
+
+/* Configuração geral */
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f8fb;
@@ -6,8 +12,9 @@ body {
 }
 
 .container {
-    width: 420px;
-    margin: 80px auto;
+    width: calc(100% - 30px);
+    max-width: 420px;
+    margin: 40px auto;
     background: white;
     padding: 25px;
     border-radius: 12px;
@@ -21,8 +28,15 @@ h1, h2 {
     margin-bottom: 20px;
 }
 
+p {
+    text-align: center;
+}
+
+/* Campos */
 input, select, textarea {
+    display: block;
     width: 100%;
+    max-width: 100%;
     padding: 10px;
     margin: 8px 0;
     border: 1px solid #d0d7de;
@@ -35,7 +49,9 @@ input:focus, select:focus, textarea:focus {
     box-shadow: 0 0 5px rgba(30,136,229,0.3);
 }
 
+/* Botões */
 button {
+    display: block;
     width: 100%;
     padding: 10px;
     background-color: #1e88e5;
@@ -51,6 +67,7 @@ button:hover {
     background-color: #1565c0;
 }
 
+/* Links e opções do sistema */
 a {
     color: #1e88e5;
     text-decoration: none;
@@ -60,24 +77,39 @@ a:hover {
     text-decoration: underline;
 }
 
-p {
-    text-align: center;
-}
-
-a {
+.container a {
     display: block;
+    width: 100%;
+    max-width: 100%;
     padding: 10px;
     background: #1e88e5;
     color: white;
-    margin: 5px 0;
+    margin: 6px 0;
     border-radius: 6px;
     text-align: center;
+    overflow-wrap: break-word;
 }
 
-a:hover {
+.container a:hover {
     background: #1565c0;
 }
 
+/* Botão voltar/sair */
+.container .btn-voltar {
+    display: block;
+    background-color: #6c757d;
+    color: white;
+    margin: 10px 0;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.container .btn-voltar:hover {
+    background-color: #5a6268;
+}
+
+/* Tabelas */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -104,20 +136,7 @@ tr:hover {
     background-color: #e8f2fc;
 }
 
-.btn-voltar {
-    display: inline-block;
-    margin-left: 10px;
-    padding: 10px 18px;
-    background-color: #6c757d;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-}
-
-.btn-voltar:hover {
-    background-color: #5a6268;
-}
-
+/* Mensagens */
 .mensagem {
     padding: 12px;
     margin-bottom: 15px;
@@ -142,4 +161,53 @@ tr:hover {
     background-color: #fff3cd;
     color: #664d03;
     border: 1px solid #ffecb5;
+}
+
+/* Imagens */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 24px);
+        max-width: 420px;
+        margin: 20px auto;
+        padding: 18px;
+    }
+
+    h1, h2 {
+        font-size: 22px;
+    }
+
+    input, select, textarea, button {
+        font-size: 16px;
+    }
+
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+}
+
+.container p a {
+    display: inline;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: #1e88e5;
+}
+
+.container p a:hover {
+    background: transparent;
+    text-decoration: underline;
 }

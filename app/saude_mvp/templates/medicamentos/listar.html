@@ -1,51 +1,55 @@
+
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Medicamentos</title>
+
     <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="manifest" href="{% static 'pwa/manifest.json' %}">
+    <meta name="theme-color" content="#176B87">
+    <link rel="icon" type="image/png"
+          href="{% static 'pwa/icon-192.png' %}">
 </head>
 <body>
 
 <div class="container" style="width:90%;">
 
-<h2>Medicamentos</h2>
+    <h2>Medicamentos</h2>
 
-<a href="{% url 'criar_medicamento' %}">➕ Novo Medicamento</a>
+    <a href="{% url 'criar_medicamento' %}">➕ Novo Medicamento</a>
 
-<br><br>
+    <div style="width:100%; overflow-x:auto;">
 
-<table>
+        <table>
+            <tr>
+                <th>Medicamento</th>
+                <th>Ações</th>
+            </tr>
 
-<tr>
-    <th>Medicamento</th>
-    <th>Ações</th>
-</tr>
+            {% for medicamento in medicamentos %}
+            <tr>
+                <td>{{ medicamento.nome_med }}</td>
 
-{% for medicamento in medicamentos %}
+                <td>
+                    <a href="{% url 'editar_medicamento' medicamento.id %}">✏️ Editar</a>
+                    <a href="{% url 'excluir_medicamento' medicamento.id %}">🗑️ Excluir</a>
+                </td>
+            </tr>
 
-<tr>
-    <td>{{ medicamento.nome_med }}</td>
+            {% empty %}
+            <tr>
+                <td colspan="2">Nenhum medicamento cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </table>
 
-    <td>
-        <a href="{% url 'editar_medicamento' medicamento.id %}">✏️ Editar</a> |
-        <a href="{% url 'excluir_medicamento' medicamento.id %}">🗑️ Excluir</a>
-    </td>
-</tr>
+    </div>
 
-{% empty %}
-
-<tr>
-    <td colspan="2">Nenhum medicamento cadastrado.</td>
-</tr>
-
-{% endfor %}
-
-</table>
-
-<br>
-
-<a href="{% url 'cadastros' %}">← Voltar</a>
+    <a href="{% url 'cadastros' %}">← Voltar</a>
 
 </div>
 
