@@ -1,5 +1,4 @@
 
-/* Configuração geral */
 * {
     box-sizing: border-box;
 }
@@ -32,7 +31,6 @@ p {
     text-align: center;
 }
 
-/* Campos */
 input, select, textarea {
     display: block;
     width: 100%;
@@ -49,7 +47,6 @@ input:focus, select:focus, textarea:focus {
     box-shadow: 0 0 5px rgba(30,136,229,0.3);
 }
 
-/* Botões */
 button {
     display: block;
     width: 100%;
@@ -67,7 +64,6 @@ button:hover {
     background-color: #1565c0;
 }
 
-/* Links e opções do sistema */
 a {
     color: #1e88e5;
     text-decoration: none;
@@ -94,7 +90,6 @@ a:hover {
     background: #1565c0;
 }
 
-/* Botão voltar/sair */
 .container .btn-voltar {
     display: block;
     background-color: #6c757d;
@@ -109,7 +104,6 @@ a:hover {
     background-color: #5a6268;
 }
 
-/* Tabelas */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -136,7 +130,6 @@ tr:hover {
     background-color: #e8f2fc;
 }
 
-/* Mensagens */
 .mensagem {
     padding: 12px;
     margin-bottom: 15px;
@@ -163,13 +156,11 @@ tr:hover {
     border: 1px solid #ffecb5;
 }
 
-/* Imagens */
 img {
     max-width: 100%;
     height: auto;
 }
 
-/* Responsividade */
 @media (max-width: 600px) {
     .container {
         width: calc(100% - 24px);
