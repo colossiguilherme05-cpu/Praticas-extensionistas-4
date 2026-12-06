@@ -11,6 +11,12 @@ from .models import Consulta, Contato, Especialidade, ItemSolicitacao, Medicamen
 from .forms import ConsultaForm, CadastroUserForm, EditarConsultaForm, EspecialidadeForm, ItemSolicitacaoForm, MedicamentoForm, PacienteForm, ProfissionalForm, SolicitacaoForm, UnidadeForm
 from django.http import FileResponse
 from pathlib import Path
+import os
+import json
+import urllib.request
+import urllib.error
+from html import escape
+
 
 def home_redirect(request):
     return redirect('login')
@@ -73,15 +79,6 @@ def deletar_consulta(request, id):
     return render(request, 'consultas/confirmar_exclusao.html', {
         'consulta': consulta
     })
-
-def contato(request):
-    if request.method == "POST":
-        Contato.objects.create(
-            nome=request.POST['nome'],
-            email=request.POST['email'],
-            mensagem=request.POST['mensagem']
-        )
-    return render(request, 'contato.html')
 
 def cadastrar_usuario(request):
     if request.method == "POST":
@@ -431,18 +428,101 @@ def relatorio_consultas(request):
         'unidades': UnidadeSaude.objects.all(),
     })
 
+
 def contato(request):
     if request.method == 'POST':
+        nome = request.POST.get('nome', '').strip()
+        email = request.POST.get('email', '').strip()
+        mensagem = request.POST.get('mensagem', '').strip()
+
+        if not nome or not email or not mensagem:
+            messages.error(request, 'Preencha todos os campos.')
+            return redirect('contato')
+
         Contato.objects.create(
-            nome=request.POST['nome'],
-            email=request.POST['email'],
-            mensagem=request.POST['mensagem']
+            nome=nome,
+            email=email,
+            mensagem=mensagem
         )
 
-        messages.success(request, 'Mensagem enviada com sucesso!')
+        api_key = os.getenv('RESEND_API_KEY')
+        email_destino = os.getenv('EMAIL_DESTINO')
+
+        if not api_key or not email_destino:
+            messages.error(
+                request,
+                'Mensagem registrada, mas o serviço de e-mail não está configurado.'
+            )
+            return redirect('contato')
+        
+        dados_email = {
+            'from': 'Sistema de Saúde <onboarding@resend.dev>',
+            'to': [email_destino],
+            'reply_to': email,
+            'subject': f'Nova mensagem de contato - {nome}',
+            'html': f'''
+                <h2>Nova mensagem recebida</h2>
+                <p><strong>Nome:</strong> {escape(nome)}</p>
+                <p><strong>E-mail:</strong> {escape(email)}</p>
+                <p><strong>Mensagem:</strong></p>
+                <p>{escape(mensagem).replace(chr(10), '<br>')}</p>
+            '''
+        }
+
+        requisicao = urllib.request.Request(
+            'https://api.resend.com/emails',
+            data=json.dumps(dados_email).encode('utf-8'),
+            headers={
+                'Authorization': f'Bearer {api_key}',
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'User-Agent': 'SistemaDeSaude/1.0'
+            },
+            method='POST'
+        )
+
+        try:
+            with urllib.request.urlopen(requisicao, timeout=20) as resposta:
+                if resposta.status in (200, 201):
+                    messages.success(
+                        request,
+                        'Mensagem enviada com sucesso para nossa equipe!'
+                    )
+                else:
+                    messages.warning(
+                        request,
+                        'Mensagem registrada, mas não foi possível confirmar o envio do e-mail.'
+                    )
+
+        except urllib.error.HTTPError as erro:
+            detalhes = erro.read().decode('utf-8', errors='replace')
+            print('ERRO RESEND:', erro.code, detalhes)
+
+            messages.warning(
+                request,
+                'Mensagem registrada, mas houve uma falha no envio do e-mail.'
+            )
+
+        except urllib.error.URLError as erro:
+            print('ERRO DE CONEXÃO:', erro.reason)
+
+            messages.warning(
+                request,
+                'Mensagem registrada, mas houve uma falha no envio do e-mail.'
+            )
+
+        except TimeoutError:
+            print('ERRO: tempo limite de conexão com a Resend.')
+
+            messages.warning(
+                request,
+                'Mensagem registrada, mas houve uma falha no envio do e-mail.'
+            )
+
         return redirect('contato')
 
     return render(request, 'contato.html')
+
 
 def criar_solicitacao_med(request):
 
